@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMS | Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- HD Background Image -->
+    <div class="bg-image" style="background-image: url('assets/inventory_system_background.png');"></div>
+
+    <div class="hero-container">
+
+        <!-- LEFT SIDE: Marketing Info -->
+        <div class="hero-left">
+            <h2 class="hero-subtitle" style="margin-top: 0;">For Karachi Wholesalers & Retailers</h2>
+            <h1 class="hero-title"><span class="highlight-text">Easy</span> Online Inventory Control System</h1>
+
+            <div class="info-box">
+                <p class="info-text-en">Manage stock, track sales & get alerts, for importers, wholesalers & retailers
+                    in Karachi</p>
+                <p class="info-text-ur">کراچی کے امپورٹرز، ہول سیلرز اور ریٹیلرز کے لیے — اسٹاک سنبھالیں، سیلز ٹریک کریں
+                    اور الرٹس حاصل کریں۔</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fa-solid fa-chart-line feature-icon"></i>
+                    <span>Real-time Stock Tracking</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-truck feature-icon"></i>
+                    <span>Supplier & Purchase Order</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-file-invoice-dollar feature-icon"></i>
+                    <span>Sales & Profit Reporting</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-bell feature-icon"></i>
+                    <span>Low Stock Alerts</span>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-box-glass">
+                    <div class="stat-top">
+                        <i class="fa-solid fa-building stat-box-icon"></i>
+                        <div class="stat-box-number" id="lpCountCompanies">0</div>
+                    </div>
+                    <div class="stat-box-label">Registered Companies</div>
+                </div>
+                <div class="stat-box-glass">
+                    <div class="stat-top">
+                        <i class="fa-solid fa-users stat-box-icon"></i>
+                        <div class="stat-box-number" id="lpCountUsers">0</div>
+                    </div>
+                    <div class="stat-box-label">Registered Users</div>
+                </div>
+                <div class="stat-box-glass">
+                    <div class="stat-top">
+                        <i class="fa-solid fa-user-check stat-box-icon"></i>
+                        <div class="stat-box-number" id="lpCountActive">0</div>
+                    </div>
+                    <div class="stat-box-label">Active Users</div>
+                </div>
+                <div class="stat-box-glass">
+                    <div class="stat-top">
+                        <i class="fa-solid fa-box-open stat-box-icon"></i>
+                        <div class="stat-box-number" id="lpCountItems">0</div>
+                    </div>
+                    <div class="stat-box-label">Items in Stock</div>
+                </div>
+            </div>
+            <!-- ================= HERO CTA (Buttons) ================= -->
+            <div class="hero-cta-section" style="padding: 0 0 2rem 0; justify-content: flex-start; margin-top: 1.5rem;">
+                <div class="hero-cta">
+                    <a href="#" onclick="loginAsTrial(); return false;" class="btn btn-primary">Start Free / Login</a>
+                    <a href="#" onclick="toggleAuth('register'); return false;" class="btn btn-secondary">
+                        Register Now
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Banner -->
+            <div id="heroBannerContainer"
+                style="margin-top: 0rem; width: 100%; display: flex; justify-content: center; padding-bottom: 2rem;">
+                <!-- Injected via JS -->
+            </div>
+
+            <!-- ================== FOOTER ================== -->
+            <footer class="site-footer" style="margin-top: 2rem;">
+                <div class="footer-container">
+
+                    <!-- Footer Links -->
+                    <div class="footer-links">
+                        <a href="#about">About</a>
+                        <a href="#contact">Contact</a>
+                        <a href="#terms">Terms</a>
+                        <a href="#support">Support</a>
+                    </div>
+
+                    <!-- Footer Social Icons Centered in Box -->
+                    <div class="footer-social-box">
+                        <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a>
+                    </div>
+
+                    <!-- Footer Tagline -->
+                    <div class="footer-tagline">
+                        IMS Cloud – Simplifying Inventory Management
+                    </div>
+
+                    <!-- Copyright -->
+                    <div class="footer-copyright">
+                        &copy; 2026 IMS Cloud. All Rights Reserved.
+                    </div>
+
+                </div>
+            </footer>
+        </div>
+
+
+        <!-- RIGHT SIDE: Forms -->
+        <div class="hero-right">
+
+            <!-- LOGIN CONTAINER -->
+            <div class="glass-card" id="loginContainer">
+                <div style="text-align: center; margin-bottom: 1rem;">
+                    <i class="fa-solid fa-cube" style="font-size: 2rem; color: #60a5fa;"></i>
+                </div>
+                <h1 class="title">IMS Cloud</h1>
+                <p class="subtitle">Welcome Back</p>
+
+                <form id="loginForm">
+                    <!-- Login Fields -->
+                    <div class="form-group">
+                        <label for="loginCompany">Company Name</label>
+                        <input type="text" id="loginCompany" class="form-input" placeholder="Enter company name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" class="form-input" placeholder="Enter your username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-input" placeholder="Enter your password"
+                            required>
+                    </div>
+
+                    <button type="submit" class="btn" id="loginBtn">
+                        <span class="btn-text">Sign In</span>
+                    </button>
+
+                    <p class="link-text" style="color: rgba(255,255,255,0.7); margin-top: 1rem;">
+                        Don't have an account? <a href="#" onclick="toggleAuth('register'); return false;"
+                            style="color: #60a5fa; font-weight: 600; text-decoration: none;">Create Account</a>
+                    </p>
+                </form>
+            </div>
+
+            <!-- REGISTER CONTAINER (Hidden by default) -->
+            <div class="glass-card" id="registerContainer" style="display: none;">
+                <h1 class="title">Register Now</h1>
+                <p class="subtitle">Join the organization</p>
+
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="regUsername">User Name</label>
+                        <input type="text" id="regUsername" class="form-input" placeholder="Full Name / Username"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regPhone">Mobile No</label>
+                        <input type="tel" id="regPhone" class="form-input" placeholder="e.g. 923001234567" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regEmail">Email Address</label>
+                        <input type="email" id="regEmail" class="form-input" placeholder="name@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regAddress">Office / Shop Address</label>
+                        <input type="text" id="regAddress" class="form-input" placeholder="Shop #1, Market...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regCompanyName">Company Name</label>
+                        <input type="text" id="regCompanyName" class="form-input" placeholder="Your Company Ltd."
+                            required>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="regPassword">Password</label>
+                            <input type="password" id="regPassword" class="form-input" placeholder="Password" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm</label>
+                            <input type="password" id="confirmPassword" class="form-input" placeholder="Confirm"
+                                required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn" id="registerBtn">
+                        <span class="btn-text">Submit Registration</span>
+                    </button>
+
+                    <p class="link-text" style="margin-top: 1rem;">
+                        Already have an account? <a href="#" onclick="toggleAuth('login'); return false;"
+                            style="color: #60a5fa; font-weight: 600; text-decoration: none;">Login</a>
+                    </p>
+                </form>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Simple Notification Toast (Hidden by default) -->
+    <div id="toast" class="glass-card"
+        style="position: fixed; bottom: 20px; right: 80px; width: auto; padding: 1rem; display: none; z-index: 100;">
+        <span id="toastMsg">Message</span>
+    </div>
+
+
+    <!-- Whatsapp Widget -->
+    <div
+        style="position: fixed; bottom: 20px; right: 20px; background: #22c55e; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 100;">
+        <i class="fa-brands fa-whatsapp" style="color: white; font-size: 30px;"></i>
+    </div>
+
+    <!-- ================== SCROLL TO TOP BUTTON ================== -->
+    <button id="scrollTopBtn" title="Go to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+
+
+
+
+
+
+
+
+
+    <!-- CONFIGURATION: Managed in js/api.js -->
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+
+</html>
